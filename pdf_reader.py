@@ -1,4 +1,7 @@
-"""輕量 PDF 閱讀器
+"""輕量 PDF 閱讀器(MochiPDF)
+
+Copyright (C) 2026 ninjaren
+授權:GNU Affero General Public License v3.0(AGPL-3.0),詳見 LICENSE。
 
 功能:閱讀 / 縮放 / 目錄 / 日間・護眼・夜間模式 / 存檔・另存新檔
       滑鼠反白選取文字(像 Word)/ 複製 / 改字體顏色與字號 / 簡轉繁 / 取代 / 刪除

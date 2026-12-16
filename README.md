@@ -52,4 +52,4 @@ python pdf_reader.py "C:\Books\山林散步.pdf"
 
 ## 授權
 
-本專案採用自訂的個人使用授權。只允許自然人作個人、非商業用途使用，其他用途都需要著作權人的書面許可。詳見 [LICENSE](LICENSE) 與 [授權說明](docs/license.md)。
+本專案以 **GNU Affero 通用公共授權 v3.0（AGPL-3.0）** 開放：可以自由使用、研究、修改與散布，但散布（含修改版與執行檔）時必須同樣以 AGPL-3.0 提供對應的原始碼。詳見 [LICENSE](LICENSE)、[授權說明](docs/license.md) 與 [第三方授權](THIRD_PARTY_NOTICES.md)。
