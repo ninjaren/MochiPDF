@@ -1,0 +1,14 @@
+# Python 快取
+__pycache__/
+*.pyc
+
+# 打包用的虛擬環境與建置輸出(可由 MochiPDF.spec 重新產生)
+.venv-release/
+build/
+dist/
+
+# 發行檔(zip、資料夾、SHA256SUMS)放到 GitHub Releases,不放進原始碼
+releases/
+
+# 暫存
+*.tmp

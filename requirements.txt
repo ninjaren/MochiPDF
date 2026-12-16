@@ -1,0 +1,7 @@
+pymupdf
+sv-ttk
+opencc-python-reimplemented
+# 選用:沒裝也能執行,只是少了對應功能
+pillow
+tkinterdnd2
+fonttools
