@@ -17,9 +17,10 @@ from .selection import SelectionMixin
 from .editing import EditMixin
 from .search import SearchMixin
 from .ocr import OcrMixin
+from .export import ExportMixin
 
 
-class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMixin):
+class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMixin, ExportMixin):
     """PDF 閱讀器主體:負責介面、頁面渲染、檔案存取、文字選取與編輯、搜尋。"""
 
     def __init__(self, root, path=None):
@@ -77,6 +78,7 @@ class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMi
         # ---- OCR 與字型相關 ----
         self._ocr_pages = {}       # 各頁是否為「OCR 隱形文字」頁的快取:{頁碼: True/False}(開檔、復原時清空)
         self._ocr_cancel = False   # 使用者是否按了取消
+        self._export_cancel = False   # 匯出 Markdown 時是否按了取消
         self._fonts_added = False  # 這次是否寫入過系統字型(是的話存檔時要縮小字型,避免檔案暴增)
 
         # ---- 畫面更新相關 ----
@@ -126,6 +128,7 @@ class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMi
         f.add_cascade(label="最近開啟", menu=self.recent_menu)
         f.add_command(label="存檔  Ctrl+S", command=self.save)
         f.add_command(label="另存新檔…  Ctrl+Shift+S", command=self.save_as)
+        f.add_command(label="匯出成 Markdown…", command=self.export_markdown)
         f.add_separator()
         f.add_command(label="離開", command=self.quit)
         menu.add_cascade(label="檔案", menu=f)
@@ -150,7 +153,7 @@ class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMi
         r.config(menu=menu)
 
         # 沒開檔時要鎖定的選單項目(索引對應上面加入的順序)
-        self.menu_locks = [(f, 2), (f, 3), (v, 0), (e, 0), (e, 3), (e, 4), (e, 5), (e, 7)]
+        self.menu_locks = [(f, 2), (f, 3), (f, 4), (v, 0), (e, 0), (e, 3), (e, 4), (e, 5), (e, 7)]
         self.undo_menu = (e, 1)   # 復原項目另外處理:要有歷史紀錄才啟用
 
         # ---- 第一列工具列 ----

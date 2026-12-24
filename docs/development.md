@@ -19,6 +19,7 @@
 | `editing.py` | 改字、簡轉繁、取代、刪除、復原 |
 | `search.py` | Ctrl+F 搜尋 |
 | `ocr.py` | OCR:掃描頁偵測、Windows OCR 引擎、隱形文字層、進度視窗 |
+| `export.py` | 匯出 Markdown:版面分析(標題、段落、清單、表格、頁首頁尾) |
 | `busy.py` | 長作業進行中鎖住主視窗(開檔、存檔、離開等動作被擋下) |
 | `config.py` `constants.py` `fonts.py` `dialogs.py` `deps.py` | 設定檔、常數、字型工具、對話框、選用套件 |
 

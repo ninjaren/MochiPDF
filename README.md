@@ -40,13 +40,14 @@ python pdf_reader.py "C:\Books\山林散步.pdf"
 | 接著讀上次的文件 | 從「最近開啟」選檔，按 **F5** 切換[閱讀模式](docs/guide.md#閱讀與翻頁) |
 | 找到一段話再複製 | **Ctrl + F** 搜尋，拖曳[選取文字](docs/guide.md#選字與搜尋)，按 **Ctrl + C** |
 | 把「阅读」轉成「閱讀」 | 按 **E** 開啟[編輯文字](docs/guide.md#編輯與簡轉繁)，反白後按「簡→繁」 |
+| 把內容帶到筆記軟體 | 從「檔案」選單選[匯出成 Markdown](docs/guide.md#匯出成-markdown) |
 | 掃描檔選不到字 | 按「辨識全文」，完成後[搜尋並存檔](docs/guide.md#掃描檔辨識) |
 
 > 第一次編輯或辨識時，建議用 **Ctrl + Shift + S** 另存副本。掃描頁加上文字層後可選取、複製和搜尋，原圖上的字仍無法直接修改。
 
 ## 開發與測試
 
-以 Python、tkinter 和 PyMuPDF 建立桌面介面，使用 OpenCC 處理簡繁轉換。主視窗 `Reader` 組合六個功能模組，共用同一份文件與閱讀狀態。
+以 Python、tkinter 和 PyMuPDF 建立桌面介面，使用 OpenCC 處理簡繁轉換。主視窗 `Reader` 組合七個功能模組，共用同一份文件與閱讀狀態。
 
 [查看架構圖與模組分工](docs/development.md#程式結構) · [執行測試](docs/development.md#測試) · [已知問題](docs/development.md#已知問題) · [設定檔](docs/development.md#設定檔)
 
