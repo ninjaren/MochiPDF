@@ -6,7 +6,7 @@
 
 在 Windows 上閱讀中文 PDF，從上次停下的地方繼續看。遇到簡體字，可以只轉換選取的段落。遇到一整頁都是圖片的掃描檔，也能用 Windows 內建的 OCR 加入可搜尋的文字層。
 
-[安裝與啟動](#安裝與啟動) · [操作圖解](docs/guide.md) · [快捷鍵](docs/guide.md#快捷鍵) · [開發指南](docs/development.md) · [授權說明](docs/license.md)
+[**下載最新版**](https://github.com/ninjaren/MochiPDF/releases/latest) · [安裝與啟動](#安裝與啟動) · [操作圖解](docs/guide.md) · [快捷鍵](docs/guide.md#快捷鍵) · [開發指南](docs/development.md) · [授權說明](docs/license.md)
 
 ## 實際畫面
 
@@ -15,6 +15,16 @@
 按 **Ctrl + F** 搜尋「山林」。橘色是目前這一筆，黃色是其他符合的文字。按 **F3** 就能跳到下一筆。
 
 ## 安裝與啟動
+
+### 直接下載執行檔(不需要安裝 Python)
+
+1. 到 [Releases 頁面](https://github.com/ninjaren/MochiPDF/releases/latest)下載 `MochiPDF-版本-Windows-x64.zip`。
+2. 解壓縮後按兩下 `MochiPDF.exe`。
+3. 按「開啟」選檔，或把 PDF 拖進視窗。
+
+適用 Windows 10 / 11（64 位元）。執行檔沒有數位簽章，Windows SmartScreen 可能會跳出警告。
+
+### 從原始碼執行
 
 準備好 Windows、Python 3 和 tkinter，在含有 `pdf_reader.py` 的資料夾開啟 PowerShell，執行下列指令。
 
@@ -29,7 +39,7 @@ python pdf_reader.py
 python pdf_reader.py "C:\Books\山林散步.pdf"
 ```
 
-目前從 Python 啟動。相依套件列在 [requirements.txt](requirements.txt)，其中 Pillow 可加快顯示，tkinterdnd2 提供拖放開檔，fonttools 可縮小存檔時嵌入的字型。
+相依套件列在 [requirements.txt](requirements.txt)，其中 Pillow 可加快顯示，tkinterdnd2 提供拖放開檔，fonttools 可縮小存檔時嵌入的字型。
 
 ## 挑一件事試試
 
