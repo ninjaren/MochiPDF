@@ -15,6 +15,10 @@ import pymupdf as fitz
 
 from .busy import busy, guarded
 
+# 新版 PyMuPDF 找表格時會印一行推薦訊息;打包版沒有主控台,關掉比較保險
+if hasattr(fitz, "no_recommend_layout"):
+    fitz.no_recommend_layout()
+
 BULLETS = "•●○▪■◆‣⁃∙·–"
 _BULLET_RE = re.compile(rf"^(?:[{re.escape(BULLETS)}]\s*|[-*]\s+)(?=\S)")
 _NUMBER_RE = re.compile(r"^(\d{1,3})(?:[.)]\s+|、\s*)(?=\S)")
