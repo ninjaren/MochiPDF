@@ -311,12 +311,6 @@ class EditMixin:
         if not self.doc or not self.undo_stack:
             return
         self.doc = self.open_bytes(self.undo_stack.pop())
-        self.dims = [(p.rect.width, p.rect.height) for p in self.doc]
         self.modified = True
-        self.chars_cache.clear()
-        self._ocr_pages.clear()   # 復原後各頁是否為 OCR 頁要重新判斷
-        self.clear_selection()
-        self.layout()
-        self.build_toc()
-        self.check_scanned()
+        self.reload_pages()
         self.set_status("已復原")

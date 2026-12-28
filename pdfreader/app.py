@@ -18,9 +18,10 @@ from .editing import EditMixin
 from .search import SearchMixin
 from .ocr import OcrMixin
 from .export import ExportMixin
+from .pages import PagesMixin
 
 
-class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMixin, ExportMixin):
+class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMixin, ExportMixin, PagesMixin):
     """PDF 閱讀器主體:負責介面、頁面渲染、檔案存取、文字選取與編輯、搜尋。"""
 
     def __init__(self, root, path=None):
@@ -248,7 +249,8 @@ class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMi
             self.sel_widgets.append(b)
         ttk.Separator(eb, orient="vertical").pack(side="left", fill="y", padx=12, pady=2)
         ttk.Label(eb, text="整份文件").pack(side="left", padx=(0, 8))
-        for text, cmd in (("本頁 簡→繁", self.convert_current_page), ("全文 簡→繁", self.convert_all_pages)):
+        for text, cmd in (("本頁 簡→繁", self.convert_current_page), ("全文 簡→繁", self.convert_all_pages),
+                          ("刪除本頁", self.delete_current_page)):
             b = ttk.Button(eb, text=text, command=cmd)
             b.pack(side="left", padx=2)
             self.edit_page_btns.append(b)
@@ -303,6 +305,7 @@ class Reader(FileMixin, ViewMixin, SelectionMixin, EditMixin, SearchMixin, OcrMi
         c.bind("<ButtonRelease-1>", self.on_release)          # 放開:完成選取
         c.bind("<Double-Button-1>", self.on_double)           # 雙擊:選一個詞
         c.bind("<Triple-Button-1>", self.on_triple)           # 三擊:選整行
+        c.bind("<Button-3>", self.on_right_click)            # 右鍵:頁面選單(刪除頁面)
         r.bind("<Control-MouseWheel>", self.on_zoom_wheel)    # Ctrl+滾輪縮放
         r.bind("<Control-o>", lambda e: self.open_dialog())
         r.bind("<Control-s>", lambda e: self.save())
