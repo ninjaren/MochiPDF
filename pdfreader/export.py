@@ -115,6 +115,26 @@ def table_markdown(rows):
 # ---------------------------------------------------------------------------
 # 版面分析
 # ---------------------------------------------------------------------------
+def table_rows(page, table):
+    """依每個字的中心點落在哪一格,組出表格內容。
+
+    不用 table.extract():它會把小數點這類矮小的符號排到別行(「1.2 公里」變成「12公里.」)。
+    """
+    lines = [[(c["c"], (c["bbox"][0] + c["bbox"][2]) / 2, (c["bbox"][1] + c["bbox"][3]) / 2)
+              for sp in line["spans"] for c in sp["chars"]]
+             for blk in page.get_text("rawdict", sort=True)["blocks"] if blk.get("type") == 0
+             for line in blk["lines"]]
+
+    def cell_text(box):
+        if box is None:   # 合併儲存格
+            return ""
+        x0, y0, x1, y1 = box
+        parts = ("".join(c for c, x, y in ln if x0 <= x < x1 and y0 <= y < y1).strip() for ln in lines)
+        return "\n".join(s.replace("\xa0", " ") for s in parts if s)
+
+    return [[cell_text(box) for box in row.cells] for row in table.rows]
+
+
 def find_page_tables(page):
     """找出頁面上的表格,回傳 [(外框, markdown), ...]。沒有任何線條的頁面直接略過(找表格很慢)。"""
     try:
@@ -122,7 +142,7 @@ def find_page_tables(page):
             return []
         found = []
         for t in page.find_tables().tables:
-            rows = t.extract()
+            rows = table_rows(page, t)
             if len(rows) >= 2 and sum(any(col) for col in zip(*rows)) >= 2:   # 至少兩列、兩欄有內容
                 found.append((tuple(t.bbox), table_markdown(rows)))
         return found

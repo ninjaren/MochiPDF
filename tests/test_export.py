@@ -25,7 +25,7 @@ def make_report(path):
         p.draw_line((xs[0], y), (xs[-1], y))
     for x in xs:
         p.draw_line((x, ys[0]), (x, ys[-1]))
-    for r, row in enumerate((("名稱", "數量"), ("蘋果", "3"))):
+    for r, row in enumerate((("名稱", "數量"), ("蘋果", "1.5 公斤"))):
         for c, text in enumerate(row):
             p.insert_text((xs[c] + 6, ys[r] + 16), text, fontsize=12, **cjk)
     p.insert_text((300, 815), "1", fontsize=10, fontname="helv")
@@ -53,7 +53,7 @@ class ExportTest(AppCase):
         self.assertIn(PARA + "中間不應該多出空白。", md)
         self.assertIn("- 第一項\n- 第二項", md)
         self.assertIn("**Important note**", md)
-        self.assertIn("| 名稱 | 數量 |\n| --- | --- |\n| 蘋果 | 3 |", md)
+        self.assertIn("| 名稱 | 數量 |\n| --- | --- |\n| 蘋果 | 1.5 公斤 |", md)
         self.assertEqual(md.count("蘋果"), 1)
         self.assertNotIn("第 2 頁沒有文字", md)  # 第 2 頁有頁碼,只是被去掉,不算沒有文字
         self.assertIn("第 3 頁沒有文字", md)
