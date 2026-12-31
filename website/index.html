@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MochiPDF － Windows 上的輕量中文 PDF 閱讀器</title>
+<meta name="description" content="免費開源的 Windows PDF 閱讀器：簡繁轉換、簡繁互通搜尋、掃描檔 OCR、匯出 Markdown、刪除頁面。">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#"><img src="favicon.ico" alt="" width="22" height="22">MochiPDF</a>
+  <nav>
+    <a href="#features">功能</a>
+    <a href="#keys">快捷鍵</a>
+    <a href="#faq">常見問題</a>
+    <a href="https://github.com/ninjaren/MochiPDF">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="intro">
+  <h1>看中文 PDF 用的小閱讀器</h1>
+  <p>MochiPDF 是 Windows 上的 PDF 閱讀器。可以讀、可以搜尋、把簡體字轉成繁體，掃描檔也能辨識出文字。免費、開源，不用安裝。</p>
+  <p class="actions">
+    <a class="button" href="https://github.com/ninjaren/MochiPDF/releases/latest">下載 Windows 版</a>
+    <span>Windows 10 / 11（64 位元），壓縮檔約 39 MB</span>
+  </p>
+</section>
+
+<figure class="wide">
+  <a class="zoom" href="images/search.webp"><img src="images/search.webp" width="1282" height="852" alt="MochiPDF 開著一份文件，左側是目錄，搜尋列顯示「山林」的三筆結果"></a>
+  <figcaption>搜尋「山林」：左邊是目錄，右邊的結果直接標在頁面上。</figcaption>
+</figure>
+
+<nav class="contents" aria-label="功能目錄">
+  <a href="#reading">閱讀</a>
+  <a href="#search">選字與搜尋</a>
+  <a href="#convert">簡轉繁與改字</a>
+  <a href="#ocr">掃描檔 OCR</a>
+  <a href="#export">匯出 Markdown</a>
+  <a href="#pages">刪除頁面</a>
+</nav>
+
+<div id="features">
+
+<section id="reading">
+  <h2>閱讀</h2>
+  <div class="text">
+    <p>有日間、護眼、夜間三種模式，按 <kbd>F5</kbd> 切換。模式只改變畫面顯示，不會改到檔案。</p>
+    <ul>
+      <li>關掉再打開，會回到上次讀到的頁面和縮放倍率。</li>
+      <li>「最近開啟」保留 10 份文件，也可以把檔案直接拖進視窗。</li>
+      <li>PDF 有目錄時，按 <kbd>F4</kbd> 展開章節。</li>
+      <li>縮放範圍 20% 到 400%，按「符合寬度」自動配合視窗。</li>
+      <li>可以開啟有密碼的 PDF，存檔時保留密碼保護。</li>
+    </ul>
+  </div>
+  <figure class="wide modes">
+    <div class="tabs" role="group" aria-label="切換截圖的閱讀模式">
+      <button type="button" data-mode="light" aria-pressed="true">日間</button>
+      <button type="button" data-mode="sepia" aria-pressed="false">護眼</button>
+      <button type="button" data-mode="dark" aria-pressed="false">夜間</button>
+    </div>
+    <a class="zoom" href="images/mode-light.webp"><img id="mode-shot" src="images/mode-light.webp" width="1282" height="852" alt="日間模式的閱讀畫面"></a>
+    <figcaption>點上面的按鈕看三種模式。夜間模式會把整頁反相，圖片的顏色也會跟著改變。</figcaption>
+  </figure>
+</section>
+
+<section id="search">
+  <h2>選字與搜尋</h2>
+  <div class="text">
+    <p>像在 Word 裡一樣用滑鼠選字：拖曳可以跨行、跨頁，雙擊選一個詞，三擊選整行，<kbd>Ctrl</kbd> <kbd>C</kbd> 複製。</p>
+    <p>按 <kbd>Ctrl</kbd> <kbd>F</kbd> 搜尋整份文件。開啟「簡繁互通」後，打繁體也能找到簡體字，反過來也一樣。</p>
+    <p class="note">部分詞彙兩岸用法不同，沒辦法雙向對應。例如搜尋「軟體」可能找不到「软件」。</p>
+  </div>
+</section>
+
+<section id="convert">
+  <h2>簡轉繁與改字</h2>
+  <div class="text">
+    <p>按 <kbd>E</kbd> 進入編輯模式，反白一段簡體字，按「簡→繁」就直接改在頁面上。也可以一次轉整頁或整份文件，用詞會轉成台灣習慣。</p>
+    <p>反白的文字還能改顏色、調整字號、取代或刪除。改錯了按 <kbd>Ctrl</kbd> <kbd>Z</kbd> 復原。</p>
+    <p class="note">改過的字會用 Windows 內建字型重寫，字形和原文件可能略有不同。建議用「另存新檔」保留原檔。</p>
+  </div>
+  <div class="pair wide">
+    <figure>
+      <a class="zoom" href="images/convert-before.webp"><img src="images/convert-before.webp" width="1282" height="852" loading="lazy" alt="編輯模式下，反白兩行簡體中文"></a>
+      <figcaption>轉換前：反白兩行簡體字。</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="images/convert-after.webp"><img src="images/convert-after.webp" width="1282" height="852" loading="lazy" alt="同樣兩行文字已轉成繁體中文"></a>
+      <figcaption>按下「簡→繁」之後。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="ocr">
+  <h2>掃描檔 OCR</h2>
+  <div class="text">
+    <p>整頁都是圖片的掃描檔，開啟時會出現提示列。按「辨識全文」，程式用 Windows 內建的 OCR 在圖片上加一層看不見的文字，之後就能選取、複製和搜尋。頁面外觀不變。</p>
+    <ul>
+      <li>支援繁體中文、簡體中文、英文，需要 Windows 已安裝對應的語言辨識功能。</li>
+      <li>辨識在你的電腦上進行，不需要上傳檔案。</li>
+    </ul>
+    <p class="note">掃描頁不能改字。手寫字、標點、英數字和模糊的影像容易認錯，金額、電話請對照原圖。</p>
+  </div>
+  <div class="pair wide">
+    <figure>
+      <a class="zoom" href="images/ocr-before.webp"><img src="images/ocr-before.webp" width="1282" height="852" loading="lazy" alt="開啟掃描檔時，工具列下方的提示列詢問是否辨識文字"></a>
+      <figcaption>開啟掃描檔時的提示列。</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="images/ocr-after.webp"><img src="images/ocr-after.webp" width="1282" height="852" loading="lazy" alt="辨識完成後，在掃描頁上搜尋到文字"></a>
+      <figcaption>辨識之後，可以直接搜尋。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="export">
+  <h2>匯出 Markdown</h2>
+  <div class="text">
+    <p>「檔案 → 匯出成 Markdown…」把整份文件轉成 <code>.md</code>，方便貼進筆記軟體。標題依目錄和字號判斷，換行切開的句子會接回去，清單和有框線的表格也會保留。</p>
+    <p class="note">圖片不會匯出。多欄或圖文混排的版面需要自己再整理。</p>
+  </div>
+  <pre class="sample" aria-label="匯出結果範例"><code># 路線整理
+
+三段路程的距離與時間如下,走走停停大約半天。
+
+| 路段 | 距離 | 時間 |
+| --- | --- | --- |
+| 登山口到木橋 | 1.2 公里 | 30 分 |
+| 木橋到觀景台 | 2.0 公里 | 70 分 |
+
+## 攜帶清單
+
+- 飲用水與點心
+- 薄外套</code></pre>
+</section>
+
+<section id="pages">
+  <h2>刪除頁面</h2>
+  <div class="text">
+    <p>在頁面上按右鍵，選「刪除第 N 頁」；或在編輯列按「刪除本頁」。刪除前會先詢問，按 <kbd>Ctrl</kbd> <kbd>Z</kbd> 可以復原，存檔後才寫進檔案。</p>
+  </div>
+  <figure class="wide">
+    <a class="zoom" href="images/delete-page.webp"><img src="images/delete-page.webp" width="1282" height="852" loading="lazy" alt="在頁面上按右鍵，出現「刪除第 1 頁」選單"></a>
+    <figcaption>右鍵選單刪的是游標所在的那一頁。</figcaption>
+  </figure>
+</section>
+
+</div>
+
+<section id="keys">
+  <h2>快捷鍵</h2>
+  <table>
+    <tr><th scope="row">開啟、存檔、另存新檔</th><td><kbd>Ctrl O</kbd> <kbd>Ctrl S</kbd> <kbd>Ctrl Shift S</kbd></td></tr>
+    <tr><th scope="row">上下翻頁、到開頭或結尾</th><td><kbd>PageUp</kbd> <kbd>PageDown</kbd> <kbd>Home</kbd> <kbd>End</kbd></td></tr>
+    <tr><th scope="row">縮放</th><td><kbd>Ctrl</kbd> 加滾輪，或 <kbd>+</kbd> <kbd>-</kbd></td></tr>
+    <tr><th scope="row">目錄、閱讀模式、全螢幕</th><td><kbd>F4</kbd> <kbd>F5</kbd> <kbd>F11</kbd></td></tr>
+    <tr><th scope="row">搜尋、下一筆、上一筆</th><td><kbd>Ctrl F</kbd> <kbd>F3</kbd> <kbd>Shift F3</kbd></td></tr>
+    <tr><th scope="row">全選、複製</th><td><kbd>Ctrl A</kbd> <kbd>Ctrl C</kbd></td></tr>
+    <tr><th scope="row">編輯模式、刪除選取文字</th><td><kbd>E</kbd> <kbd>Delete</kbd></td></tr>
+    <tr><th scope="row">復原、取消或關閉搜尋</th><td><kbd>Ctrl Z</kbd> <kbd>Esc</kbd></td></tr>
+  </table>
+</section>
+
+<section id="faq">
+  <h2>常見問題</h2>
+  <h3>怎麼安裝？</h3>
+  <p>不用安裝。下載壓縮檔、解壓縮，按兩下 <code>MochiPDF.exe</code>。</p>
+  <h3>Windows 跳出「已保護您的電腦」？</h3>
+  <p>執行檔沒有購買數位簽章，SmartScreen 可能會警告。請只從本專案的 GitHub Releases 下載。確認來源後，按「其他資訊 → 仍要執行」。</p>
+  <h3>有 Mac 或 Linux 版嗎？</h3>
+  <p>目前只有 Windows 版。</p>
+  <h3>可以用在公司嗎？要付錢嗎？</h3>
+  <p>免費。授權是 <a href="https://github.com/ninjaren/MochiPDF/blob/main/LICENSE">AGPL-3.0</a>，個人和公司都能使用；如果你修改後再散布，需要用同樣的授權公開原始碼。</p>
+</section>
+
+</main>
+
+<footer>
+  <p>MochiPDF，以 AGPL-3.0 授權。<a href="https://github.com/ninjaren/MochiPDF">原始碼</a>、<a href="https://github.com/ninjaren/MochiPDF/issues">回報問題</a></p>
+</footer>
+
+<script>
+  const shot = document.getElementById('mode-shot');
+  const buttons = document.querySelectorAll('.tabs button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    shot.src = shot.parentElement.href = `images/mode-${button.dataset.mode}.webp`;
+    shot.alt = `${button.textContent}模式的閱讀畫面`;
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+  }));
+</script>
+</body>
+</html>
