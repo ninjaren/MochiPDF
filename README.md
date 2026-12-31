@@ -6,7 +6,7 @@
 
 在 Windows 上閱讀中文 PDF，從上次停下的地方繼續看。遇到簡體字，可以只轉換選取的段落。遇到一整頁都是圖片的掃描檔，也能用 Windows 內建的 OCR 加入可搜尋的文字層。
 
-[**下載最新版**](https://github.com/ninjaren/MochiPDF/releases/latest) · [安裝與啟動](#安裝與啟動) · [操作圖解](docs/guide.md) · [快捷鍵](docs/guide.md#快捷鍵) · [開發指南](docs/development.md) · [授權說明](docs/license.md)
+[**介紹網頁**](https://mochipdf.allenlin.workers.dev) · [**下載最新版**](https://github.com/ninjaren/MochiPDF/releases/latest) · [安裝與啟動](#安裝與啟動) · [操作圖解](docs/guide.md) · [快捷鍵](docs/guide.md#快捷鍵) · [開發指南](docs/development.md) · [授權說明](docs/license.md)
 
 ## 實際畫面
 
