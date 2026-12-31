@@ -1,0 +1,6 @@
+// Cloudflare Workers 設定:只把 website/ 資料夾當靜態網站發布
+{
+  "name": "mochipdf",
+  "compatibility_date": "2026-12-31",
+  "assets": { "directory": "./website" }
+}
